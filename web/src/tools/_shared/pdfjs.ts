@@ -76,7 +76,7 @@ export async function openPdfForRender(file: File): Promise<{ doc: PDFDocumentPr
     return { doc, close: () => task.destroy() };
   } catch (e) {
     const name = e instanceof Error ? e.name : "";
-    if (name === "PasswordException") throw new ToolError(`“${file.name}” is password-protected. Remove the password first.`, file.name);
+    if (name === "PasswordException") throw new ToolError(`“${file.name}” is password-protected. Open it with Unlock PDF first, then try again.`, file.name);
     throw new ToolError(`“${file.name}” couldn't be read. It may be damaged.`, file.name);
   }
 }

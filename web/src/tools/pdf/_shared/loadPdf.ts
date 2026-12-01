@@ -14,7 +14,7 @@ export async function loadPdf(file: File): Promise<PDFDocument> {
   } catch (e) {
     const name = e instanceof Error ? e.name + " " + e.message : "";
     if (/encrypt/i.test(name)) {
-      throw new ToolError(`“${file.name}” is password-protected. Remove the password first.`, file.name);
+      throw new ToolError(`“${file.name}” is password-protected. Open it with Unlock PDF first, then try again.`, file.name);
     }
     throw new ToolError(`“${file.name}” couldn't be read. It may be damaged.`, file.name);
   }

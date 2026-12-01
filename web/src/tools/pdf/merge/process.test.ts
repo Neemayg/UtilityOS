@@ -34,7 +34,7 @@ describe("merge PDFs", () => {
 
   it("rejects a password-protected file by name", async () => {
     await expect(processor.run([file(await makePdf("A", 1), "a.pdf"), file(await makeEncryptedPdf(), "encrypted.pdf")], {}, ctx()))
-      .rejects.toMatchObject({ name: "ToolError", file: "encrypted.pdf", message: "“encrypted.pdf” is password-protected. Remove the password first." });
+      .rejects.toMatchObject({ name: "ToolError", file: "encrypted.pdf", message: "“encrypted.pdf” is password-protected. Open it with Unlock PDF first, then try again." });
   });
 
   it("rejects a corrupt file by name", async () => {

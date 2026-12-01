@@ -27,10 +27,12 @@ export function ToolPage({ slug }: { slug: string }) {
   const runFiles = useRef<File[]>([]);
 
   useEffect(() => {
-    manifest.loadUI().then((u) => { setUi(u); setOptions(u.defaults); });
+    manifest.loadUI().then((u) => {
+      setUi(u); setOptions(u.defaults);
+      // Tools with their own page take handed-over files themselves.
+      if (!u.CustomPage) { const handed = takeHandoff(); if (handed) addFiles(handed); }
+    });
     listFavourites().then((f) => setFav(f.includes(manifest.id))).catch(() => {});
-    const handed = takeHandoff();
-    if (handed) addFiles(handed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [manifest]);
 

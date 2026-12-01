@@ -21,3 +21,17 @@ export async function makeEncryptedPdf(): Promise<Uint8Array> {
 export function file(bytes: Uint8Array | string, name: string, type = "application/pdf"): File {
   return new File([typeof bytes === "string" ? bytes : new Uint8Array(bytes)], name, { type });
 }
+
+/** A one-page AcroForm with a text, multiline, checkbox, dropdown and radio field. */
+export async function makeFormPdf(): Promise<Uint8Array> {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([600, 800]);
+  const form = doc.getForm();
+  const name = form.createTextField("applicant.first_name"); name.addToPage(page, { x: 50, y: 700, width: 200, height: 24 });
+  const notes = form.createTextField("notes"); notes.enableMultiline(); notes.addToPage(page, { x: 50, y: 600, width: 300, height: 60 });
+  const agree = form.createCheckBox("agreeTerms"); agree.addToPage(page, { x: 50, y: 550, width: 16, height: 16 });
+  const country = form.createDropdown("country"); country.addOptions(["India", "Japan", "Peru"]); country.addToPage(page, { x: 50, y: 500, width: 150, height: 24 });
+  const size = form.createRadioGroup("size");
+  size.addOptionToPage("S", page, { x: 50, y: 450, width: 16, height: 16 }); size.addOptionToPage("L", page, { x: 90, y: 450, width: 16, height: 16 });
+  return doc.save({ useObjectStreams: false });
+}

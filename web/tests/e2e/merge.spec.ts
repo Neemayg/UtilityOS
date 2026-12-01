@@ -35,7 +35,7 @@ test.describe("Merge PDFs", () => {
       pdfFile("locked.pdf", await encryptedPdfBuffer()),
     ]);
     await page.getByRole("button", { name: "Merge 2 PDFs" }).click();
-    await expect(page.locator("main").getByRole("alert")).toContainText("“locked.pdf” is password-protected. Remove the password first.");
+    await expect(page.locator("main").getByRole("alert")).toContainText("“locked.pdf” is password-protected. Open it with Unlock PDF first, then try again.");
     await expect(page.locator(".file-row.has-error")).toContainText("locked.pdf");
   });
 
