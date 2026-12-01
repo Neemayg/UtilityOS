@@ -6,10 +6,12 @@ import "@/ui/tokens.css";
 import "@/ui/app.css";
 import { AppHeader } from "@/ui/AppHeader";
 import { SearchOverlay } from "@/ui/SearchOverlay";
+import { RegisterSW } from "@/ui/RegisterSW";
 
 export const metadata: Metadata = {
   title: { default: "UtilityOS", template: "%s · UtilityOS" },
   description: "Private file tools that run in your browser. Nothing is uploaded.",
+  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -25,6 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <footer className="footer-links"><a href="/privacy/">Privacy</a></footer>
         <SearchOverlay />
+        <RegisterSW />
       </body>
     </html>
   );
