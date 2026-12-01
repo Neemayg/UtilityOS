@@ -6,8 +6,9 @@ import { compressImage } from "./image/compress/manifest";
 import { splitPdf } from "./pdf/split/manifest";
 import { extractPages } from "./pdf/extract/manifest";
 import { rotatePdf } from "./pdf/rotate/manifest";
+import { compressPdf } from "./pdf/compress/manifest";
 
-const TOOLS = [mergePdf, splitPdf, extractPages, rotatePdf, imagesToPdf, compressImage];
+const TOOLS = [mergePdf, compressPdf, splitPdf, extractPages, rotatePdf, imagesToPdf, compressImage];
 
 // Guard against double registration when this module is evaluated more than once (HMR, worker + page).
 if (allTools().length === 0) TOOLS.forEach(registerTool);
