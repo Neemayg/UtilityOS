@@ -46,9 +46,12 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const p = url.pathname;
+    // Paths like /_next/static/chunks/app/[slug]/… are requested percent-encoded (%5Bslug%5D); try both spellings.
+    let p = url.pathname;
+    try { p = decodeURI(p); } catch {}
     const hit =
       (await cache.match(p, { ignoreSearch: true })) ||
+      (await cache.match(url.pathname, { ignoreSearch: true })) ||
       (!p.endsWith("/") && !p.includes(".") ? await cache.match(p + "/", { ignoreSearch: true }) : undefined) ||
       (p.endsWith("/index.html") ? await cache.match(p.slice(0, -10), { ignoreSearch: true }) : undefined);
     if (hit) {

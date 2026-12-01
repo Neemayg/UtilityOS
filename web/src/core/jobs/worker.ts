@@ -4,6 +4,7 @@ import "@/tools"; // registers every tool manifest
 import { toolById } from "@/core/registry/registry";
 import { ToolError } from "@/core/registry/types";
 import { GENERIC_ERROR, type ProgressFn, type WorkerResult } from "./job";
+import { renderThumbnails } from "@/core/thumbs/render";
 
 const api = {
   async run(toolId: string, files: File[], options: unknown, onProgress: ProgressFn): Promise<WorkerResult> {
@@ -22,6 +23,9 @@ const api = {
       return { ok: false, message: GENERIC_ERROR };
     }
   },
+
+  /** Page thumbnails for page-grid tools (same worker, so there is one worker entry point). */
+  thumbnails: renderThumbnails,
 };
 
 export type WorkerApi = typeof api;

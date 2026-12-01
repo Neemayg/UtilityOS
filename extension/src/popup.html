@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: http: chrome:; style-src 'self'" />
+  <title>UtilityOS</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Tab volume</h1>
+    <button id="open" type="button" class="link">Open UtilityOS</button>
+  </header>
+  <ul id="tabs" aria-label="Tabs playing sound"></ul>
+  <p id="empty" class="empty" hidden>No tabs are playing sound.</p>
+  <footer><span id="shortcut"></span></footer>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

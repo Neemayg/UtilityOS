@@ -1,0 +1,9 @@
+{
+  "name": "@utilityos/extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UtilityOS Chrome extension: per-tab volume and a global shortcut to open UtilityOS.",
+  "scripts": {
+    "e2e": "playwright test -c playwright.config.ts"
+  }
+}

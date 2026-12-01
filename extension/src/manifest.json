@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "UtilityOS",
+  "short_name": "UtilityOS",
+  "version": "0.1.0",
+  "description": "Control the volume of each Chrome tab, and open UtilityOS from anywhere.",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "UtilityOS — tab volume" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["tabs", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["inject.js"], "world": "MAIN", "run_at": "document_start", "all_frames": true, "match_about_blank": true },
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_start", "all_frames": true, "match_about_blank": true }
+  ],
+  "commands": {
+    "open-utilityos": {
+      "suggested_key": { "default": "Ctrl+Shift+1", "mac": "Command+Shift+1" },
+      "description": "Open UtilityOS",
+      "global": true
+    }
+  }
+}

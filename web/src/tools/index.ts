@@ -7,13 +7,14 @@ import { splitPdf } from "./pdf/split/manifest";
 import { extractPages } from "./pdf/extract/manifest";
 import { rotatePdf } from "./pdf/rotate/manifest";
 import { compressPdf } from "./pdf/compress/manifest";
+import { organizePdf } from "./pdf/organize/manifest";
 import { pdfToImages } from "./pdf/to-images/manifest";
 import { convertImage } from "./image/convert/manifest";
 import { resizeImage } from "./image/resize/manifest";
 import { pdfToWord } from "./convert/pdf-to-word/manifest";
 import { wordToPdf } from "./convert/word-to-pdf/manifest";
 
-const TOOLS = [mergePdf, compressPdf, splitPdf, extractPages, rotatePdf, imagesToPdf, pdfToImages, pdfToWord, wordToPdf, convertImage, compressImage, resizeImage];
+const TOOLS = [mergePdf, compressPdf, organizePdf, splitPdf, extractPages, rotatePdf, imagesToPdf, pdfToImages, pdfToWord, wordToPdf, convertImage, compressImage, resizeImage];
 
 // Guard against double registration when this module is evaluated more than once (HMR, worker + page).
 if (allTools().length === 0) TOOLS.forEach(registerTool);
