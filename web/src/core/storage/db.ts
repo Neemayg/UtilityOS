@@ -1,0 +1,35 @@
+import Dexie, { type Table } from "dexie";
+
+export interface FileMeta { name: string; size: number }
+
+export interface HistoryEntry {
+  id?: number;
+  toolId: string;
+  at: number; // epoch ms
+  inputs: FileMeta[];
+  outputs: FileMeta[];
+  status: "ok" | "error";
+  error?: string;
+}
+
+export interface Favourite { toolId: string; addedAt: number }
+export interface Recent { toolId: string; usedAt: number }
+export interface Setting { key: string; value: unknown }
+
+class UtilityDB extends Dexie {
+  history!: Table<HistoryEntry, number>;
+  favourites!: Table<Favourite, string>;
+  recents!: Table<Recent, string>;
+  settings!: Table<Setting, string>;
+  constructor() {
+    super("utilityos");
+    this.version(1).stores({
+      history: "++id, at, toolId",
+      favourites: "toolId, addedAt",
+      recents: "toolId, usedAt",
+      settings: "key",
+    });
+  }
+}
+
+export const db = new UtilityDB();
