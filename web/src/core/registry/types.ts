@@ -39,6 +39,10 @@ export interface ToolManifest {
   accepts: string[]; // MIME types, "image/*" allowed
   multiple: boolean;
   workflowStep: boolean;
+  /** MIME type this tool outputs (used to chain workflow steps). */
+  produces?: string;
+  /** Internal tools (e.g. the workflow runner) are not listed on the home page or in search. */
+  hidden?: boolean;
   minFiles: number;
   actionLabel(count: number): string;
   loadUI(): Promise<ToolUI<any>>;

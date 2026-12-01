@@ -11,7 +11,7 @@ export const mergePdf: ToolManifest = {
   accepts: ["application/pdf"],
   multiple: true,
   minFiles: 2,
-  workflowStep: true,
+  workflowStep: true, produces: "application/pdf",
   actionLabel: (n) => (n < 2 ? "Merge PDFs" : `Merge ${n} PDFs`),
   loadUI: () => import("./ui").then((m) => m.ui),
   loadProcessor: () => import("./process").then((m) => m.processor),

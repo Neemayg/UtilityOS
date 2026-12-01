@@ -5,6 +5,11 @@ import { pdfBuffer, pdfFile, browserImage } from "../e2e/helpers";
 
 const TOOLS = ["merge-pdf", "compress-pdf", "organize-pdf", "split-pdf", "extract-pages", "rotate-pdf", "images-to-pdf", "pdf-to-images", "pdf-to-word", "word-to-pdf", "convert-image", "compress-image", "resize-image"];
 
+test("workflows page lists the ready-made workflows", async ({ page }) => {
+  await page.goto("/workflows/");
+  await expect(page.getByTestId("workflow-card")).toHaveCount(4);
+});
+
 test("security headers on the live site", async ({ request }) => {
   const res = await request.get("/");
   const h = res.headers();

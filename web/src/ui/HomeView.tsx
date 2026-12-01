@@ -10,6 +10,8 @@ import { CATEGORIES } from "./categories";
 import { ToolTile } from "./ToolTile";
 import { ToolPicker } from "./ToolPicker";
 import { Icon } from "./icons";
+import Link from "next/link";
+import { PRESETS } from "@/core/workflows/presets";
 
 function Row({ title, tools }: { title: string; tools: ToolManifest[] }) {
   if (tools.length === 0) return null;
@@ -74,6 +76,18 @@ export function HomeView() {
       <Row title="Favourites" tools={favs} />
       <Row title="Recent" tools={recents} />
       {CATEGORIES.map((c) => <Row key={c.id} title={c.label} tools={tools.filter((t) => t.category === c.id)} />)}
+      <section className="home-section">
+        <div className="section-head"><h2 className="section-title">Workflows</h2><Link href="/workflows/" className="btn btn-plain">All workflows</Link></div>
+        <div className="tile-grid">
+          {PRESETS.slice(0, 3).map((w) => (
+            <Link key={w.id} href={`/workflows/run/?id=${encodeURIComponent(w.id)}`} className="tile">
+              <span className="tile-icon cat-workflow"><Icon name="workflow" size={20} /></span>
+              <span className="tile-name">{w.name}</span>
+              <span className="tile-desc">{w.description}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {dragging && <div className="drop-overlay"><p>Drop files to see what you can do</p></div>}
       {dropped && <ToolPicker files={dropped} onClose={() => setDropped(null)} />}

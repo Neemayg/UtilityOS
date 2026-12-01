@@ -8,7 +8,7 @@ Private file tools that run **entirely in your browser** — nothing is uploaded
 ## Repository
 ```
 web/          Next.js static site (all tools)
-extension/    Chrome extension (Phase 3)
+extension/    Chrome extension (per-tab volume, global shortcut) — see extension/README.md
 spikes/       throwaway experiments (Phase 0)
 scripts/      runner.sh — build runner used during development with Claude
 docs/         documentation
@@ -22,7 +22,8 @@ npm run dev -w web        # http://localhost:3000
 npm test                  # unit tests (Vitest)
 npm run e2e               # build + end-to-end tests (Playwright, Chromium)
 npm run licenses          # fails on GPL/AGPL/unknown production licences
-npm run build             # static site in web/out (+ offline service worker)
+npm run build             # static site in web/out (+ offline service worker; webpack build)
+npm run spike:live        # smoke tests against the live site
 ```
 
 ## Add a tool

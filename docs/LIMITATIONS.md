@@ -11,3 +11,7 @@
 - **Compress PDF** leaves images in JPEG 2000, JBIG2, indexed or spot-colour formats untouched, so some PDFs shrink only a little.
 - **HEIC photos** can't be opened in Chrome yet (Safari works).
 - **Word → PDF** uses the browser's print dialog ("Save as PDF"); layouts can differ slightly from Word; old .doc files aren't supported.
+- **Builds use webpack**, not Turbopack: Turbopack (Next 16.4) crashed/hung on this project's worker graph. Revisit on a later Next.js release.
+- **Offline:** the app shell works offline after the first visit; pdf.js-based tools (PDF to images/Word, Organize) work offline after you have used one of them once online.
+- **Extension volume** can lower or mute a tab, not boost it above 100%. DRM players and audio in cross-origin iframes may not respond. Chrome must be running for the global shortcut.
+- **Workflows** can't include Word to PDF (it needs the print dialog) or produce outputs that the next step can't accept.

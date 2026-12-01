@@ -22,10 +22,14 @@
 - [x] Word to PDF (preview + browser Save as PDF)
 - [x] Compress images · Convert images · Resize images
 
+## Done (Phases 3–4, 01 Dec 2026)
+- [x] Organize PDF (thumbnail grid: drag/move, rotate, delete, multi-file)
+- [x] Chrome extension: per-tab volume popup (slider + mute, frames, Web Audio, survives reload), global shortcut ⌘⇧1 to open UtilityOS
+- [x] Workflows: 4 ready-made, builder with compatible-step filtering, saved in the browser, run with progress per step
+- [x] Live-site smoke tests
+
 ## In progress
-- [ ] Phase 0 spikes left: extension (tab volume, shortcut), video
-- [ ] Organize PDF (visual page grid with thumbnails)
+- [ ] Spike A5: video (WebCodecs vs ffmpeg.wasm)
 
 ## Planned
-- Phase 3: Chrome extension (per-tab volume, global shortcut)
-- Phase 4: Workflows · Phase 5: PDF editing · Phase 6: Audio & video · Phase 7: smart image tools · Phase 8: public release
+- Phase 5: PDF editing · Phase 6: Audio & video · Phase 7: smart image tools · Phase 8: public release

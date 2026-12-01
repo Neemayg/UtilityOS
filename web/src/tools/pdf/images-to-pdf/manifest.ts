@@ -11,7 +11,7 @@ export const imagesToPdf: ToolManifest = {
   accepts: ["image/*"],
   multiple: true,
   minFiles: 1,
-  workflowStep: true,
+  workflowStep: true, produces: "application/pdf",
   actionLabel: (n) => (n === 1 ? "Convert to PDF" : `Convert ${n} images to PDF`),
   loadUI: () => import("./ui").then((m) => m.ui),
   loadProcessor: () => import("./process").then((m) => m.processor),

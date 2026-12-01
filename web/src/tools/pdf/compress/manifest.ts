@@ -4,7 +4,7 @@ export const compressPdf: ToolManifest = {
   description: "Make PDFs smaller by shrinking the images inside, keeping text sharp.",
   category: "pdf", icon: "minimize",
   keywords: ["shrink", "reduce size", "smaller", "optimize", "optimise", "email", "upload limit", "compress"],
-  accepts: ["application/pdf"], multiple: true, minFiles: 1, workflowStep: true,
+  accepts: ["application/pdf"], multiple: true, minFiles: 1, workflowStep: true, produces: "application/pdf",
   actionLabel: (n) => (n > 1 ? `Compress ${n} PDFs` : "Compress PDF"),
   loadUI: () => import("./ui").then((m) => m.ui),
   loadProcessor: () => import("./process").then((m) => m.processor),

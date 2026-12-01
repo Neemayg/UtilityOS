@@ -10,8 +10,9 @@ export function registerTool(m: ToolManifest): void {
   tools.set(m.id, m);
 }
 
-export function allTools(): ToolManifest[] {
-  return [...tools.values()];
+/** Listed tools (hidden internal tools excluded unless asked). */
+export function allTools(includeHidden = false): ToolManifest[] {
+  return [...tools.values()].filter((t) => includeHidden || !t.hidden);
 }
 
 export function toolById(id: string): ToolManifest | undefined {

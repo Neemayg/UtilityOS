@@ -32,5 +32,5 @@ export async function setSetting(key: string, value: unknown): Promise<void> {
 }
 
 export async function clearAllData(): Promise<void> {
-  await Promise.all([db.history.clear(), db.favourites.clear(), db.recents.clear(), db.settings.clear()]);
+  await Promise.all([db.history.clear(), db.favourites.clear(), db.recents.clear(), db.settings.clear(), db.workflows.clear()]);
 }

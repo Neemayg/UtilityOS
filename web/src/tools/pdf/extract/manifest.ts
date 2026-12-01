@@ -4,7 +4,7 @@ export const extractPages: ToolManifest = {
   description: "Keep only the pages you need, or delete the ones you don't.",
   category: "pdf", icon: "layers",
   keywords: ["delete pages", "remove pages", "select pages", "keep pages", "extract"],
-  accepts: ["application/pdf"], multiple: false, minFiles: 1, workflowStep: true,
+  accepts: ["application/pdf"], multiple: false, minFiles: 1, workflowStep: true, produces: "application/pdf",
   actionLabel: () => "Create PDF",
   loadUI: () => import("./ui").then((m) => m.ui),
   loadProcessor: () => import("./process").then((m) => m.processor),
