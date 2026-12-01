@@ -16,6 +16,8 @@
     "e2e": "npm run e2e --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "licenses": "npm run licenses --workspaces --if-present",
-    "spike:screens": "npm run spike:screens -w web"
+    "spike:screens": "npm run spike:screens -w web",
+    "spike:deploy": "./scripts/deploy.sh",
+    "spike:verify": "./scripts/verify-live.sh"
   }
 }

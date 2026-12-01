@@ -2,7 +2,7 @@
 
 Private file tools that run **entirely in your browser** — nothing is uploaded. PDF and image tools now, audio/video later, plus a small Chrome extension for per-tab volume and a global shortcut.
 
-- Live (unlisted until public release): https://utilityos.vercel.app
+- Live (unlisted until public release): https://utilityos-alpha.vercel.app (utilityos.vercel.app was taken)
 - Docs: [Architecture](docs/ARCHITECTURE.md) · [Features](docs/FEATURES.md) · [Limitations](docs/LIMITATIONS.md)
 
 ## Repository

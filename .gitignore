@@ -10,3 +10,4 @@ test-results/
 *.log
 .env*
 fixtures-private/
+.vercel/

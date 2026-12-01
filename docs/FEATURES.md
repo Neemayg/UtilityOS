@@ -11,10 +11,10 @@
 - [x] History (30 days, names/sizes only), Settings (theme, save-to-folder, clear data), Privacy page
 - [x] Offline support; installable app; Finder "Open With" file handling
 - [x] Licence check (no GPL/AGPL)
+- [x] Deployed (unlisted): https://utilityos-alpha.vercel.app — security headers verified live
 
 ## In progress
 - [ ] Phase 0 spikes: Word → PDF, PDF compression, PDF → Word, extension, video
-- [ ] First deploy to utilityos.vercel.app
 
 ## Planned
 - Phase 2: Images → PDF, Split/extract/delete/reorder/rotate pages, Compress PDF, Compress/convert/resize images, PDF → images, Word → PDF, PDF → Word
