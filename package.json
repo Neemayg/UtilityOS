@@ -3,12 +3,19 @@
   "private": true,
   "version": "0.1.0",
   "description": "Private, in-browser file utilities (PDF, image, media) plus a Chrome extension.",
-  "workspaces": ["web", "extension", "spikes/*"],
-  "engines": { "node": ">=22" },
+  "workspaces": [
+    "web",
+    "extension",
+    "spikes/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "npm run test --workspaces --if-present",
     "e2e": "npm run e2e --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
-    "licenses": "npm run licenses --workspaces --if-present"
+    "licenses": "npm run licenses --workspaces --if-present",
+    "spike:screens": "npm run spike:screens -w web"
   }
 }

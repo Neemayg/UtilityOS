@@ -23,12 +23,20 @@ async function zip(files: OutputFile[]): Promise<Blob> {
   return new Blob([zipSync(entries, { level: 0 })], { type: "application/zip" });
 }
 
-type DirHandle = FileSystemDirectoryHandle & {
+export type DirHandle = FileSystemDirectoryHandle & {
   queryPermission?(d: { mode: "readwrite" }): Promise<PermissionState>;
+  requestPermission?(d: { mode: "readwrite" }): Promise<PermissionState>;
 };
 
+/** Checks write permission, asking once if needed (call from a click so the browser allows the prompt). */
+export async function ensureWritable(dir: DirHandle): Promise<boolean> {
+  if (!dir.queryPermission) return true;
+  if ((await dir.queryPermission({ mode: "readwrite" })) === "granted") return true;
+  return (await dir.requestPermission?.({ mode: "readwrite" })) === "granted";
+}
+
 async function writeToFolder(dir: DirHandle, files: OutputFile[]): Promise<boolean> {
-  if (dir.queryPermission && (await dir.queryPermission({ mode: "readwrite" })) !== "granted") return false;
+  if (!(await ensureWritable(dir))) return false;
   for (const f of files) {
     const handle = await dir.getFileHandle(f.name, { create: true });
     const w = await handle.createWritable();

@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <AppHeader />
         {children}
+        <footer className="footer-links"><a href="/privacy/">Privacy</a></footer>
         <SearchOverlay />
       </body>
     </html>
