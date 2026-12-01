@@ -11,7 +11,8 @@ async function walk(dir) {
   return files.flat();
 }
 
-const all = (await walk(OUT)).filter((f) => !f.endsWith(`${sep}sw.js`));
+// Engines (pdf.js fonts, cmaps, decoders) are large and many: cache them on first use instead of precaching.
+const all = (await walk(OUT)).filter((f) => !f.endsWith(`${sep}sw.js`) && !f.includes(`${sep}engines${sep}`) && !f.endsWith(".map"));
 const hash = createHash("sha256");
 for (const f of all.sort()) hash.update(f).update(await readFile(f));
 const version = hash.digest("hex").slice(0, 12);
@@ -59,7 +60,10 @@ self.addEventListener("fetch", (e) => {
       return hit;
     }
     try {
-      return await fetch(req);
+      const res = await fetch(req);
+      // Runtime cache: engine files and build chunks are immutable per version.
+      if (res.ok && (p.startsWith("/engines/") || p.startsWith("/_next/static/"))) cache.put(p, res.clone());
+      return res;
     } catch (err) {
       if (req.mode === "navigate") return (await cache.match("/")) || Response.error();
       throw err;

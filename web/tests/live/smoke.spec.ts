@@ -1,0 +1,51 @@
+import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { PDFDocument } from "pdf-lib";
+import { pdfBuffer, pdfFile, browserImage } from "../e2e/helpers";
+
+const TOOLS = ["merge-pdf", "compress-pdf", "split-pdf", "extract-pages", "rotate-pdf", "images-to-pdf", "pdf-to-images", "pdf-to-word", "word-to-pdf", "convert-image", "compress-image", "resize-image"];
+
+test("security headers on the live site", async ({ request }) => {
+  const res = await request.get("/");
+  const h = res.headers();
+  expect(h["content-security-policy"]).toContain("connect-src 'self'");
+  expect(h["x-robots-tag"]).toBe("noindex");
+  expect(h["referrer-policy"]).toBe("no-referrer");
+});
+
+for (const slug of TOOLS) {
+  test(`tool page loads: ${slug}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const offOrigin: string[] = [];
+    page.on("request", (r) => { const u = new URL(r.url()); if (!["utilityos-alpha.vercel.app"].includes(u.hostname) && !r.url().startsWith("blob:") && !r.url().startsWith("data:")) offOrigin.push(r.url()); });
+    await page.goto(`/${slug}/`);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator('input[type="file"]')).toHaveCount(1);
+    await expect(page.getByText("Processed on your device. Nothing is uploaded.")).toBeVisible();
+    expect(errors).toEqual([]);
+    expect(offOrigin).toEqual([]);
+  });
+}
+
+test("live merge, then compress image, then offline reload", async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await page.goto("/merge-pdf/");
+  await page.getByLabel("Choose PDF files").setInputFiles([pdfFile("a.pdf", await pdfBuffer(2)), pdfFile("b.pdf", await pdfBuffer(3))]);
+  await page.getByRole("button", { name: "Merge 2 PDFs" }).click();
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download" }).click()]);
+  expect((await PDFDocument.load(await readFile((await dl.path())!))).getPageCount()).toBe(5);
+
+  await page.goto("/compress-image/");
+  await page.getByLabel("Choose image files").setInputFiles([{ name: "p.jpg", mimeType: "image/jpeg", buffer: await browserImage(page, 600, 400, "image/jpeg") }]);
+  await page.getByRole("button", { name: "Compress image" }).click();
+  await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
+
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.goto("/pdf-to-images/");
+  await expect(page.getByRole("heading", { level: 1, name: "PDF to images" })).toBeVisible();
+  await context.setOffline(false);
+});

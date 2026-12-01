@@ -19,6 +19,8 @@
     "spike:screens": "npm run spike:screens -w web",
     "spike:deploy": "./scripts/deploy.sh",
     "spike:verify": "./scripts/verify-live.sh",
-    "spike:debug": "npm run spike:debug -w web"
+    "spike:debug": "npm run spike:debug -w web",
+    "spike:live": "npm run spike:live -w web",
+    "spike:livedebug": "npm run spike:livedebug -w web"
   }
 }
