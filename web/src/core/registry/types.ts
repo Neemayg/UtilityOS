@@ -6,6 +6,8 @@ export interface OutputFile {
   name: string;
   type: string;
   data: Blob;
+  /** Optional message shown with this result, e.g. "Already optimised — kept the original." */
+  note?: string;
 }
 
 export interface JobContext {

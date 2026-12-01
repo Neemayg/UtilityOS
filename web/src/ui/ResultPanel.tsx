@@ -24,7 +24,10 @@ export function ResultPanel({ outputs, inputBytes, toolId, onStartOver }: Props)
       </div>
       <ul className="result-files">
         {outputs.map((o) => (
-          <li key={o.name}><Icon name="file-text" size={16} /> <span className="file-name">{o.name}</span> <span className="muted">{formatBytes(o.data.size)}</span></li>
+          <li key={o.name}>
+            <Icon name="file-text" size={16} /> <span className="file-name">{o.name}</span> <span className="muted">{formatBytes(o.data.size)}</span>
+            {o.note && <span className="result-note">{o.note}</span>}
+          </li>
         ))}
       </ul>
       <div className="result-actions">
