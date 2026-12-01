@@ -7,6 +7,7 @@ import "@/ui/app.css";
 import { AppHeader } from "@/ui/AppHeader";
 import { SearchOverlay } from "@/ui/SearchOverlay";
 import { RegisterSW } from "@/ui/RegisterSW";
+import { GlobalDrop } from "@/ui/GlobalDrop";
 
 export const metadata: Metadata = {
   title: { default: "UtilityOS", template: "%s · UtilityOS" },
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="footer-links"><a href="/privacy/">Privacy</a></footer>
         <SearchOverlay />
         <RegisterSW />
+        <GlobalDrop />
       </body>
     </html>
   );

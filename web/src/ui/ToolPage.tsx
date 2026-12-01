@@ -42,6 +42,14 @@ export function ToolPage({ slug }: { slug: string }) {
     setItems((cur) => (manifest.multiple ? [...cur, ...toItems(accepted)] : toItems(accepted.slice(0, 1))));
   }, [manifest, job]);
 
+  // Files dropped anywhere on the page (not just the drop zone) are added too.
+  useEffect(() => {
+    if (ui?.CustomPage) return;
+    const onDrop = (e: DragEvent) => { const files = Array.from(e.dataTransfer?.files ?? []); if (files.length && job.state.status !== "running") addFiles(files); };
+    window.addEventListener("drop", onDrop);
+    return () => window.removeEventListener("drop", onDrop);
+  }, [addFiles, ui, job.state.status]);
+
   // Paste files with ⌘V.
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {

@@ -40,7 +40,7 @@ export function WorkflowRunView() {
   useEffect(() => {
     const s = job.state;
     if (!wf || (s.status !== "done" && s.status !== "error")) return;
-    addHistory({ toolId: "workflow.run", at: Date.now(), inputs: ran.current.map((f) => ({ name: f.name, size: f.size })), outputs: s.status === "done" ? s.outputs.map((o) => ({ name: o.name, size: o.data.size })) : [], status: s.status === "done" ? "ok" : "error", ...(s.status === "error" ? { error: `${wf.name}: ${s.message}` } : {}) }).catch(() => {});
+    addHistory({ toolId: "workflow.run", at: Date.now(), inputs: ran.current.map((f) => ({ name: f.name, size: f.size })), outputs: s.status === "done" ? s.outputs.map((o) => ({ name: o.name, size: o.data.size })) : [], status: s.status === "done" ? "ok" : "error", label: wf.name, ...(s.status === "error" ? { error: s.message } : {}) }).catch(() => {});
   }, [job.state, wf]);
 
   if (wf === undefined) return <main className="tool-page"><div className="tool-loading" aria-busy="true" /></main>;

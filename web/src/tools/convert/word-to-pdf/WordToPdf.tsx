@@ -93,7 +93,7 @@ export function WordToPdf({ manifest }: { manifest: ToolManifest }) {
   function savePdf() {
     if (!file) return;
     touchRecent(manifest.id).catch(() => {});
-    addHistory({ toolId: manifest.id, at: Date.now(), inputs: [{ name: file.name, size: file.size }], outputs: [{ name: `${frame.current?.contentDocument?.title ?? "document"}.pdf`, size: 0 }], status: "ok" }).catch(() => {});
+    addHistory({ toolId: manifest.id, at: Date.now(), inputs: [{ name: file.name, size: file.size }], outputs: [{ name: `${frame.current?.contentDocument?.title ?? "document"}.pdf`, size: 0 }], status: "ok", label: "sent to Save as PDF" }).catch(() => {});
     frame.current?.contentWindow?.focus();
     frame.current?.contentWindow?.print();
   }

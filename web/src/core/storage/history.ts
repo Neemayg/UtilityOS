@@ -11,6 +11,7 @@ export async function addHistory(e: Omit<HistoryEntry, "id">): Promise<void> {
     outputs: e.outputs.map(({ name, size }) => ({ name, size })),
     status: e.status,
     ...(e.error ? { error: e.error } : {}),
+    ...(e.label ? { label: e.label } : {}),
   });
 }
 

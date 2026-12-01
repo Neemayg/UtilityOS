@@ -10,6 +10,8 @@ export interface HistoryEntry {
   outputs: FileMeta[];
   status: "ok" | "error";
   error?: string;
+  /** Extra context shown in History, e.g. the workflow's name. */
+  label?: string;
 }
 
 export interface Favourite { toolId: string; addedAt: number }

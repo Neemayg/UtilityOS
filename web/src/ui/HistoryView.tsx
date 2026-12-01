@@ -31,11 +31,11 @@ export function HistoryView() {
               <li key={e.id} className="group-row history-row" data-testid="history-row">
                 <span className={`tile-icon cat-${tool?.category ?? "pdf"}`}><Icon name={tool?.icon ?? "file"} size={16} /></span>
                 <div className="history-main">
-                  <div className="history-title"><strong>{tool?.name ?? e.toolId}</strong><span className="muted">{fmt.format(e.at)}</span></div>
+                  <div className="history-title"><strong>{tool?.name ?? e.toolId}{e.label ? ` · ${e.label}` : ""}</strong><span className="muted">{fmt.format(e.at)}</span></div>
                   <div className="muted history-files">
                     {e.inputs.map((f) => f.name).join(", ")}
                     {e.status === "ok"
-                      ? <> → {e.outputs.map((f) => `${f.name} (${formatBytes(f.size)})`).join(", ")}</>
+                      ? <> → {e.outputs.map((f) => (f.size > 0 ? `${f.name} (${formatBytes(f.size)})` : f.name)).join(", ")}</>
                       : <span className="history-error"> — failed: {e.error}</span>}
                   </div>
                 </div>
