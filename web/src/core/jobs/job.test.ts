@@ -61,6 +61,15 @@ describe("createJob", () => {
     expect(cancelled()).toBe(0);
   });
 
+  it("ignores a progress update that arrives after the result", async () => {
+    const states: JobState[] = [];
+    let late!: (f: number) => void;
+    const { ex } = fakeExecutor(async (p) => { late = p; return { ok: true, outputs: [out] }; });
+    await createJob(ex, (s) => states.push(s)).start("t", [], {});
+    late(1);
+    expect(states.at(-1)).toEqual({ status: "done", outputs: [out] });
+  });
+
   it("clamps progress to 0..1", async () => {
     const states: JobState[] = [];
     const { ex } = fakeExecutor(async (p) => { p(1.7); p(-1); return { ok: true, outputs: [] }; });

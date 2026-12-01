@@ -18,6 +18,7 @@
     "licenses": "npm run licenses --workspaces --if-present",
     "spike:screens": "npm run spike:screens -w web",
     "spike:deploy": "./scripts/deploy.sh",
-    "spike:verify": "./scripts/verify-live.sh"
+    "spike:verify": "./scripts/verify-live.sh",
+    "spike:debug": "npm run spike:debug -w web"
   }
 }

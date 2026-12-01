@@ -35,14 +35,17 @@ export function createJob(executor: Executor, onState: (s: JobState) => void): J
     async start(toolId, files, options) {
       const id = ++runId;
       running = true;
+      let settled = false; // progress messages travel on a separate channel and can arrive after the result
       onState({ status: "running", progress: 0 });
       try {
         const result = await executor.run(toolId, files, options, (progress, label) => {
-          if (id === runId) onState({ status: "running", progress: Math.min(1, Math.max(0, progress)), label });
+          if (id === runId && !settled) onState({ status: "running", progress: Math.min(1, Math.max(0, progress)), label });
         });
+        settled = true;
         if (id !== runId) return;
         onState(result.ok ? { status: "done", outputs: result.outputs } : { status: "error", message: result.message, file: result.file });
       } catch {
+        settled = true;
         if (id === runId) onState({ status: "error", message: GENERIC_ERROR });
       } finally {
         if (id === runId) running = false;
