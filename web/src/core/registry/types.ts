@@ -19,6 +19,8 @@ export interface JobContext {
 export interface ToolUI<O = unknown> {
   defaults: O;
   Options: ComponentType<{ value: O; onChange(o: O): void; files: File[] }> | null;
+  /** Tools that need the DOM (e.g. print-based conversion) can replace the standard flow with their own page body. */
+  CustomPage?: ComponentType<{ manifest: ToolManifest }>;
 }
 
 /** Processing half of a tool: loaded inside the Web Worker, no React/DOM. */

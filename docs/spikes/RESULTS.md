@@ -2,7 +2,7 @@
 
 | Spike | Result | Decision |
 |---|---|---|
-| A1 Word → PDF | pending | |
+| A1 Word → PDF | **Pass with limits** (01 Dec 2026) | Shipped: docx-preview renders the .docx in an isolated frame; browser "Save as PDF" gives selectable text. |
 | A2 PDF compression | **Pass** (01 Dec 2026) | Method A (re-encode embedded images, keep text) shipped as Compress PDF. Scan mode (rasterise pages) not needed yet. |
 | A3 PDF → Word | **Pass with limits** (01 Dec 2026) | Shipped: pdf.js text runs → lines → paragraphs/headings/bullets → .docx (`docx`). Scanned pages inserted as images. |
 | A4 Extension (tab volume, shortcut) | pending | |
@@ -38,3 +38,7 @@ Gaps: images in JPX/JBIG2/Indexed/Separation colour spaces are left untouched (s
 | Scanned question paper | All pages as images, note says OCR comes later | 0.9 s |
 
 Known limits: multi-column layouts, real Word tables, bold/italic not detected, no OCR yet.
+
+## A1 — Word → PDF (real documents)
+Four real .docx files (2, 28, 43 and 8 pages) rendered in 0.1–0.4 s: headings, bold, numbered lists, code blocks, tables and embedded screenshots all present. Fixes made during QA: preview scaled to fit; Word Symbol-font bullets (private-use characters, generated as CSS content) mapped to real bullets.
+Limits: output needs the browser print dialog ("Save as PDF"); complex layouts may differ slightly from Word; old .doc files are not supported.

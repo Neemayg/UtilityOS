@@ -92,7 +92,11 @@ export function ToolPage({ slug }: { slug: string }) {
         </button>
       </header>
 
-      {job.state.status === "done" ? (
+      {!ui ? (
+        <div className="tool-loading" aria-busy="true" />
+      ) : ui.CustomPage ? (
+        <ui.CustomPage manifest={manifest} />
+      ) : job.state.status === "done" ? (
         <ResultPanel outputs={job.state.outputs} inputBytes={inputBytes} toolId={manifest.id} onStartOver={startOver} />
       ) : (
         <>

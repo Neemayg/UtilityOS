@@ -7,7 +7,7 @@ export const CSP = [
   "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
-  "font-src 'self'",
+  "font-src 'self' data: blob:",
   "connect-src 'self'",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",

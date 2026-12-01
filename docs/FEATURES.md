@@ -13,10 +13,19 @@
 - [x] Licence check (no GPL/AGPL)
 - [x] Deployed (unlisted): https://utilityos-alpha.vercel.app — security headers verified live
 
+## Done (Phase 2, 01 Dec 2026)
+- [x] Compress PDF (real docs: 48 MB scan → 6.4 MB balanced / 3.3 MB strong; visually checked)
+- [x] Images to PDF (A4/Letter/Fit, orientation, margins, EXIF rotation)
+- [x] Split PDF · Extract/remove pages · Rotate PDF
+- [x] PDF to images (JPG/PNG, 72/150/300 DPI)
+- [x] PDF to Word (headings, paragraphs, bullets; scanned pages as images)
+- [x] Word to PDF (preview + browser Save as PDF)
+- [x] Compress images · Convert images · Resize images
+
 ## In progress
-- [ ] Phase 0 spikes: Word → PDF, PDF compression, PDF → Word, extension, video
+- [ ] Phase 0 spikes left: extension (tab volume, shortcut), video
+- [ ] Organize PDF (visual page grid with thumbnails)
 
 ## Planned
-- Phase 2: Images → PDF, Split/extract/delete/reorder/rotate pages, Compress PDF, Compress/convert/resize images, PDF → images, Word → PDF, PDF → Word
 - Phase 3: Chrome extension (per-tab volume, global shortcut)
 - Phase 4: Workflows · Phase 5: PDF editing · Phase 6: Audio & video · Phase 7: smart image tools · Phase 8: public release

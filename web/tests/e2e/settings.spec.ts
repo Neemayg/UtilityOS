@@ -28,9 +28,13 @@ test("dark theme persists across reload; clear all data resets it", async ({ pag
 test("favourites are cleared by clear all data", async ({ page }) => {
   await page.goto("/merge-pdf/");
   await page.getByRole("button", { name: "Add to favourites" }).click();
+  await expect(page.getByRole("button", { name: "Remove from favourites" })).toBeVisible(); // saved
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Favourites" })).toBeVisible();
   await page.goto("/settings/");
   await page.getByRole("button", { name: "Clear…" }).click();
   await page.getByRole("button", { name: "Clear everything" }).click();
+  await expect(page.getByRole("status")).toContainText("cleared");
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Favourites" })).toHaveCount(0);
 });
