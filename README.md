@@ -1,10 +1,44 @@
 # UtilityOS
 
-Private, in-browser file utilities — PDF, image and (later) audio/video tools that run entirely on your device. Nothing is uploaded. Plus a small Chrome extension for per-tab volume and a global shortcut.
+Private file tools that run **entirely in your browser** — nothing is uploaded. PDF and image tools now, audio/video later, plus a small Chrome extension for per-tab volume and a global shortcut.
 
-Status: Phase 0 (spikes) / Phase 1 (foundation). See `docs/` and the planning docs in the Claude project.
+- Live (unlisted until public release): https://utilityos.vercel.app
+- Docs: [Architecture](docs/ARCHITECTURE.md) · [Features](docs/FEATURES.md) · [Limitations](docs/LIMITATIONS.md)
 
-## Development (on the Mac)
-```bash
-./scripts/runner.sh     # lets Claude request builds/tests; Ctrl+C to stop
+## Repository
 ```
+web/          Next.js static site (all tools)
+extension/    Chrome extension (Phase 3)
+spikes/       throwaway experiments (Phase 0)
+scripts/      runner.sh — build runner used during development with Claude
+docs/         documentation
+```
+
+## Develop
+Requires Node 22+.
+```bash
+npm install
+npm run dev -w web        # http://localhost:3000
+npm test                  # unit tests (Vitest)
+npm run e2e               # build + end-to-end tests (Playwright, Chromium)
+npm run licenses          # fails on GPL/AGPL/unknown production licences
+npm run build             # static site in web/out (+ offline service worker)
+```
+
+## Add a tool
+1. Create `web/src/tools/<category>/<tool>/` with `manifest.ts`, `ui.ts(x)`, `process.ts`, `process.test.ts`.
+2. Add one line to `web/src/tools/index.ts`.
+Home tiles, search, drop suggestions and the tool page come from the manifest automatically.
+
+## Dependencies (production)
+| Package | Purpose |
+|---|---|
+| next, react, react-dom | Framework; static export |
+| pdf-lib | Create/modify PDFs (merge, split, images → PDF) |
+| pdfjs-dist | Render PDF pages (thumbnails, PDF → images) — Phase 2 |
+| comlink | Typed messaging with the processing Web Worker |
+| dexie | IndexedDB storage (history, favourites, settings) |
+| fflate | ZIP when a tool produces more than 3 files |
+| cmdk | ⌘K command palette |
+| @dnd-kit/* | Drag-to-reorder files |
+| lucide-react | Icons (ISC) |
