@@ -13,9 +13,14 @@ export interface JobContext {
   signal: AbortSignal;
 }
 
-export interface ToolModule<O = unknown> {
+/** UI half of a tool: loaded on the page. */
+export interface ToolUI<O = unknown> {
   defaults: O;
-  Options: ComponentType<{ value: O; onChange(o: O): void; files: File[] }>;
+  Options: ComponentType<{ value: O; onChange(o: O): void; files: File[] }> | null;
+}
+
+/** Processing half of a tool: loaded inside the Web Worker, no React/DOM. */
+export interface ToolProcessor<O = unknown> {
   run(files: File[], options: O, ctx: JobContext): Promise<OutputFile[]>;
 }
 
@@ -30,8 +35,10 @@ export interface ToolManifest {
   accepts: string[]; // MIME types, "image/*" allowed
   multiple: boolean;
   workflowStep: boolean;
+  minFiles: number;
   actionLabel(count: number): string;
-  load(): Promise<ToolModule<any>>;
+  loadUI(): Promise<ToolUI<any>>;
+  loadProcessor(): Promise<ToolProcessor<any>>;
 }
 
 /** Error shown to the user as-is; `file` names the input that caused it. */

@@ -6,8 +6,9 @@ import type { ToolManifest } from "./types";
 function tool(p: Partial<ToolManifest> & Pick<ToolManifest, "id" | "slug" | "name">): ToolManifest {
   return {
     description: "", category: "pdf", icon: "file", keywords: [], accepts: ["application/pdf"],
-    multiple: false, workflowStep: false, actionLabel: () => "Run",
-    load: async () => { throw new Error("not loaded in tests"); },
+    multiple: false, workflowStep: false, minFiles: 1, actionLabel: () => "Run",
+    loadUI: async () => ({ defaults: {}, Options: null }),
+    loadProcessor: async () => ({ run: async () => [] }),
     ...p,
   };
 }
