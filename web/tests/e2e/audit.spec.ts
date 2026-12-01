@@ -2,7 +2,8 @@ import { test, expect } from "@playwright/test";
 
 const ROUTES = ["/", "/history/", "/settings/", "/privacy/", "/open/", "/workflows/", "/workflows/new/", "/workflows/run/?id=preset:merge-and-compress",
   "/merge-pdf/", "/compress-pdf/", "/organize-pdf/", "/split-pdf/", "/extract-pages/", "/rotate-pdf/", "/images-to-pdf/", "/pdf-to-images/",
-  "/pdf-to-word/", "/word-to-pdf/", "/convert-image/", "/compress-image/", "/resize-image/"];
+  "/pdf-to-word/", "/word-to-pdf/", "/convert-image/", "/compress-image/", "/resize-image/",
+  "/add-page-numbers/", "/watermark-pdf/", "/protect-pdf/", "/unlock-pdf/", "/edit-pdf/", "/sign-pdf/"];
 
 for (const scheme of ["light", "dark"] as const) {
   test(`no console errors or failed requests on any page (${scheme})`, async ({ page }) => {

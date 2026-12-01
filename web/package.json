@@ -15,12 +15,15 @@
     "spike:livedebug": "playwright test -c playwright.live.config.ts zz-sw-debug",
     "spike:ps": "ps -axo pid,etime,command | grep -E 'next|playwright|serve' | grep -v grep || true",
     "spike:clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true});console.log('removed .next')\"",
-    "spike:kill-stale": "pkill -f 'next-build' ; pkill -f 'UtilityOS/web/.next/build' ; echo stale build processes stopped"
+    "spike:kill-stale": "pkill -f 'next-build' ; pkill -f 'UtilityOS/web/.next/build' ; echo stale build processes stopped",
+    "spike:qa": "npm run build && playwright test -c playwright.qa.config.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@neslinesli93/qpdf-wasm": "^0.3.1",
+    "@tesseract.js-data/eng": "^1.0.0",
     "cmdk": "^1.1.1",
     "comlink": "^4.4.2",
     "dexie": "^4.4.7",
@@ -28,11 +31,13 @@
     "docx-preview": "^0.4.1",
     "fflate": "^0.8.3",
     "lucide-react": "^1.85.0",
+    "mediabunny": "^1.66.5",
     "next": "^16.4.6",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0",
     "upng-js": "^2.1.0"
   },
   "devDependencies": {

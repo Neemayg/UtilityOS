@@ -15,4 +15,9 @@ await mkdir(join(dest, "wasm"));
 for (const f of ["jbig2.wasm", "openjpeg.wasm", "qcms_bg.wasm", "jbig2_nowasm_fallback.js", "openjpeg_nowasm_fallback.js", "LICENSE_JBIG2", "LICENSE_OPENJPEG", "LICENSE_PDFJS_JBIG2", "LICENSE_PDFJS_OPENJPEG", "LICENSE_PDFJS_QCMS", "LICENSE_QCMS"]) {
   await cp(join(pdfjs, "wasm", f), join(dest, "wasm", f)).catch(() => {});
 }
-console.log("engines: pdf.js assets copied to public/engines/pdfjs");
+// qpdf (passwords)
+const qdir = new URL("../public/engines/qpdf/", import.meta.url).pathname;
+await rm(qdir, { recursive: true, force: true });
+await mkdir(qdir, { recursive: true });
+await cp(join(dirname(require.resolve("@neslinesli93/qpdf-wasm/package.json")), "dist/qpdf.wasm"), join(qdir, "qpdf.wasm"));
+console.log("engines: pdf.js and qpdf assets copied to public/engines");

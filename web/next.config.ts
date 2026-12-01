@@ -6,6 +6,12 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Emscripten builds (qpdf) reference Node modules they never use in the browser.
+  webpack: (config) => {
+    config.resolve = config.resolve ?? {};
+    config.resolve.fallback = { ...(config.resolve.fallback ?? {}), fs: false, path: false, crypto: false, process: false, module: false };
+    return config;
+  },
 };
 
 export default config;
