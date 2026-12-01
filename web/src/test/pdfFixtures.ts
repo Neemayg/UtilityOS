@@ -19,5 +19,5 @@ export async function makeEncryptedPdf(): Promise<Uint8Array> {
 }
 
 export function file(bytes: Uint8Array | string, name: string, type = "application/pdf"): File {
-  return new File([bytes], name, { type });
+  return new File([typeof bytes === "string" ? bytes : new Uint8Array(bytes)], name, { type });
 }

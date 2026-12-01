@@ -1,7 +1,5 @@
+import { HomeView } from "@/ui/HomeView";
+
 export default function Home() {
-  return (
-    <main>
-      <h1>UtilityOS</h1>
-    </main>
-  );
+  return <HomeView />;
 }

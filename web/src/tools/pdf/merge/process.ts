@@ -1,6 +1,7 @@
 import { PDFDocument } from "pdf-lib";
 import { ToolError, type ToolProcessor } from "@/core/registry/types";
 import { outputName } from "@/core/output/naming";
+import { bytesToBlob } from "@/core/output/bytes";
 import { loadPdf } from "../_shared/loadPdf";
 
 export const processor: ToolProcessor<Record<string, never>> = {
@@ -16,6 +17,6 @@ export const processor: ToolProcessor<Record<string, never>> = {
     ctx.progress(0.95, "Saving");
     const bytes = await merged.save();
     ctx.progress(1);
-    return [{ name: outputName(files[0]!.name, "merged"), type: "application/pdf", data: new Blob([bytes], { type: "application/pdf" }) }];
+    return [{ name: outputName(files[0]!.name, "merged"), type: "application/pdf", data: bytesToBlob(bytes, "application/pdf") }];
   },
 };

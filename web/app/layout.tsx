@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { CSP } from "@/csp";
 import "./globals.css";
+import "@/ui/tokens.css";
+import "@/ui/app.css";
+import { AppHeader } from "@/ui/AppHeader";
+import { SearchOverlay } from "@/ui/SearchOverlay";
 
 export const metadata: Metadata = {
   title: { default: "UtilityOS", template: "%s · UtilityOS" },
@@ -16,7 +20,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Unlisted until public release (design §8.4). */}
         <meta name="robots" content="noindex" />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppHeader />
+        {children}
+        <SearchOverlay />
+      </body>
     </html>
   );
 }
