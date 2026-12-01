@@ -4,7 +4,7 @@
 |---|---|---|
 | A1 Word → PDF | pending | |
 | A2 PDF compression | **Pass** (01 Dec 2026) | Method A (re-encode embedded images, keep text) shipped as Compress PDF. Scan mode (rasterise pages) not needed yet. |
-| A3 PDF → Word | pending | |
+| A3 PDF → Word | **Pass with limits** (01 Dec 2026) | Shipped: pdf.js text runs → lines → paragraphs/headings/bullets → .docx (`docx`). Scanned pages inserted as images. |
 | A4 Extension (tab volume, shortcut) | pending | |
 | A5 Video (WebCodecs vs ffmpeg.wasm) | pending | |
 
@@ -27,3 +27,14 @@ Method: decode JPEG/Flate image XObjects (RGB, Gray, CMYK, ICC 1/3/4), downscale
 Gaps: images in JPX/JBIG2/Indexed/Separation colour spaces are left untouched (safety).
 
 **Visual check (Strong, rendered with pdf.js): pass.** Scanned exam paper, question paper, handwritten notes and typeset notes with charts/tables/code are visually indistinguishable from the originals at screen size; no colour shifts or missing images.
+
+## A3 — PDF → Word (real notes)
+| Document | Result | Time |
+|---|---|---|
+| Single-column typed notes | Headings → Word headings; wrapped lines re-joined into paragraphs; table rows kept as readable lines | 0.6 s |
+| Two-column notes | Text kept, but side-by-side columns interleave line by line | 0.5 s |
+| Slides | Titles + bullet text | 0.5 s |
+| Notes with figure-only pages | Figure pages inserted as images | 0.9 s |
+| Scanned question paper | All pages as images, note says OCR comes later | 0.9 s |
+
+Known limits: multi-column layouts, real Word tables, bold/italic not detected, no OCR yet.

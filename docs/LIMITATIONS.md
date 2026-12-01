@@ -7,3 +7,6 @@
 - **Browser memory** limits very large inputs (multi-GB). Large-file guidance will be shown per tool.
 - **Password-protected PDFs** must be unlocked first (password removal tool planned in Phase 5).
 - **No per-app volume** for native Mac apps — only Chrome tabs, via the extension (Phase 3).
+- **PDF → Word** rebuilds text, headings and bullet lists. Multi-column pages interleave, tables become lines of text, bold/italic isn't kept, and scanned pages are inserted as pictures (OCR planned).
+- **Compress PDF** leaves images in JPEG 2000, JBIG2, indexed or spot-colour formats untouched, so some PDFs shrink only a little.
+- **HEIC photos** can't be opened in Chrome yet (Safari works).
