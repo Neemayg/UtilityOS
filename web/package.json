@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/gen-sw.mjs",
+    "dev": "node scripts/copy-engines.mjs && next dev",
+    "build": "node scripts/copy-engines.mjs && next build && node scripts/gen-sw.mjs",
     "test": "vitest run --passWithNoTests",
     "e2e": "npm run build && playwright test",
     "spike:screens": "npm run build && playwright test -c playwright.screens.config.ts",

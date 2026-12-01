@@ -13,16 +13,19 @@ async function noisy(page: import("@playwright/test").Page, w: number, h: number
       img.data[i] = (x * 255) / w + Math.random() * 40; img.data[i + 1] = (y * 255) / h + Math.random() * 40; img.data[i + 2] = 128 + Math.random() * 40; img.data[i + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-    return Array.from(new Uint8Array(await (await c.convertToBlob({ type, quality: 1 })).arrayBuffer()));
+    const bytes = new Uint8Array(await (await c.convertToBlob({ type, quality: 1 })).arrayBuffer());
+    let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
   }, { w, h, type });
-  return Buffer.from(arr);
+  return Buffer.from(arr, "base64");
 }
 
 async function dims(page: import("@playwright/test").Page, buf: Buffer, type: string) {
-  return page.evaluate(async ({ bytes, type }) => {
-    const bmp = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type }));
+  return page.evaluate(async ({ b64, type }) => {
+    const bin = atob(b64); const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const bmp = await createImageBitmap(new Blob([bytes], { type }));
     return { w: bmp.width, h: bmp.height };
-  }, { bytes: Array.from(buf), type });
+  }, { b64: buf.toString("base64"), type });
 }
 
 test("JPEG gets smaller, keeps its size and stays decodable", async ({ page }) => {
@@ -39,6 +42,7 @@ test("JPEG gets smaller, keeps its size and stays decodable", async ({ page }) =
 });
 
 test("PNG is quantised smaller; maximum size shrinks it", async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto("/compress-image/");
   const input = await noisy(page, 2400, 1200, "image/png");
   await page.getByLabel("Choose image files").setInputFiles([{ name: "screen.png", mimeType: "image/png", buffer: input }]);

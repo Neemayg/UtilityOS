@@ -11,3 +11,4 @@ test-results/
 .env*
 fixtures-private/
 .vercel/
+web/public/engines/

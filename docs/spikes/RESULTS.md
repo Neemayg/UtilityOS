@@ -24,4 +24,6 @@ Method: decode JPEG/Flate image XObjects (RGB, Gray, CMYK, ICC 1/3/4), downscale
 | Text notes (already compact) | 68 KB | kept + note | kept + note | kept + note |
 | Text + figures | 2.5 MB | −4% | −16% | −23% |
 
-Gaps: images in JPX/JBIG2/Indexed/Separation colour spaces are left untouched (safety). Visual check of outputs pending the pdf.js renderer (Task 5).
+Gaps: images in JPX/JBIG2/Indexed/Separation colour spaces are left untouched (safety).
+
+**Visual check (Strong, rendered with pdf.js): pass.** Scanned exam paper, question paper, handwritten notes and typeset notes with charts/tables/code are visually indistinguishable from the originals at screen size; no colour shifts or missing images.
