@@ -19,12 +19,9 @@
     "spike:screens": "npm run spike:screens -w web",
     "spike:deploy": "./scripts/deploy.sh",
     "spike:verify": "./scripts/verify-live.sh",
-    "spike:debug": "npm run spike:debug -w web",
     "spike:live": "npm run spike:live -w web",
-    "spike:livedebug": "npm run spike:livedebug -w web",
     "spike:ps": "npm run spike:ps -w web",
     "spike:clean": "npm run spike:clean -w web",
-    "spike:kill-stale": "npm run spike:kill-stale -w web",
-    "spike:qa": "npm run spike:qa -w web"
+    "spike:kill-stale": "npm run spike:kill-stale -w web"
   }
 }

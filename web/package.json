@@ -10,13 +10,10 @@
     "e2e": "npm run build && playwright test",
     "spike:screens": "npm run build && playwright test -c playwright.screens.config.ts",
     "licenses": "node scripts/check-licenses.mjs",
-    "spike:debug": "npm run build && playwright test -c playwright.debug.config.ts",
     "spike:live": "playwright test -c playwright.live.config.ts",
-    "spike:livedebug": "playwright test -c playwright.live.config.ts zz-sw-debug",
     "spike:ps": "ps -axo pid,etime,command | grep -E 'next|playwright|serve' | grep -v grep || true",
     "spike:clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true});console.log('removed .next')\"",
-    "spike:kill-stale": "pkill -f 'next-build' ; pkill -f 'UtilityOS/web/.next/build' ; echo stale build processes stopped",
-    "spike:qa": "npm run build && playwright test -c playwright.qa.config.ts"
+    "spike:kill-stale": "pkill -f 'next-build' ; pkill -f 'UtilityOS/web/.next/build' ; echo stale build processes stopped"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
