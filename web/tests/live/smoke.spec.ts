@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { PDFDocument } from "pdf-lib";
 import { pdfBuffer, pdfFile, browserImage } from "../e2e/helpers";
 
-const TOOLS = ["merge-pdf", "compress-pdf", "organize-pdf", "split-pdf", "extract-pages", "rotate-pdf", "images-to-pdf", "pdf-to-images", "pdf-to-word", "word-to-pdf", "convert-image", "compress-image", "resize-image", "edit-pdf", "sign-pdf", "fill-pdf-form", "add-page-numbers", "watermark-pdf", "protect-pdf", "unlock-pdf", "ocr"];
+const TOOLS = ["merge-pdf", "compress-pdf", "organize-pdf", "split-pdf", "extract-pages", "rotate-pdf", "images-to-pdf", "pdf-to-images", "pdf-to-word", "word-to-pdf", "convert-image", "compress-image", "resize-image", "edit-pdf", "sign-pdf", "fill-pdf-form", "add-page-numbers", "watermark-pdf", "protect-pdf", "unlock-pdf", "ocr", "compress-video", "convert-video", "trim", "extract-audio", "convert-audio", "change-volume"];
 
 test("workflows page lists the ready-made workflows", async ({ page }) => {
   await page.goto("/workflows/");
@@ -67,4 +67,24 @@ test("live OCR: engine and English model load from the site, text is recognised"
   await page.getByRole("button", { name: "Recognize text" }).click();
   const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download" }).click({ timeout: 100_000 })]);
   expect((await readFile((await dl.path())!, "utf8")).toLowerCase()).toContain("privacy first");
+});
+
+test("live: extract MP3 from a browser-recorded video (MP3 encoder loads from the site)", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto("/");
+  const b64 = await page.evaluate(async () => {
+    const c = document.createElement("canvas"); c.width = 160; c.height = 120; c.getContext("2d")!.fillRect(0, 0, 160, 120);
+    const ac = new AudioContext(); const o = ac.createOscillator(); const d = ac.createMediaStreamDestination(); o.connect(d); o.start();
+    const rec = new MediaRecorder(new MediaStream([...c.captureStream(15).getVideoTracks(), ...d.stream.getAudioTracks()]), { mimeType: "video/webm" });
+    const ch: Blob[] = []; rec.ondataavailable = (e) => ch.push(e.data); rec.start(200);
+    await new Promise((r) => setTimeout(r, 2000)); await new Promise<void>((r) => { rec.onstop = () => r(); rec.stop(); });
+    const u = new Uint8Array(await new Blob(ch).arrayBuffer()); let s = ""; for (const x of u) s += String.fromCharCode(x); return btoa(s);
+  });
+  await page.goto("/extract-audio/");
+  await page.locator('input[type="file"]').setInputFiles([{ name: "v.webm", mimeType: "video/webm", buffer: Buffer.from(b64, "base64") }]);
+  await page.locator("main .action-bar button.btn-primary").click();
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download" }).click({ timeout: 60_000 })]);
+  expect(dl.suggestedFilename()).toBe("v (audio).mp3");
+  const bytes = await readFile((await dl.path())!);
+  expect(bytes.length).toBeGreaterThan(5000);
 });
