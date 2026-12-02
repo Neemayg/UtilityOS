@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { PDFDocument } from "pdf-lib";
 import { pdfBuffer, pdfFile, browserImage } from "../e2e/helpers";
 
-const TOOLS = ["merge-pdf", "compress-pdf", "organize-pdf", "split-pdf", "extract-pages", "rotate-pdf", "images-to-pdf", "pdf-to-images", "pdf-to-word", "word-to-pdf", "convert-image", "compress-image", "resize-image"];
+const TOOLS = ["merge-pdf", "compress-pdf", "organize-pdf", "split-pdf", "extract-pages", "rotate-pdf", "images-to-pdf", "pdf-to-images", "pdf-to-word", "word-to-pdf", "convert-image", "compress-image", "resize-image", "edit-pdf", "sign-pdf", "fill-pdf-form", "add-page-numbers", "watermark-pdf", "protect-pdf", "unlock-pdf", "ocr"];
 
 test("workflows page lists the ready-made workflows", async ({ page }) => {
   await page.goto("/workflows/");
@@ -53,4 +53,18 @@ test("live merge, then compress image, then offline reload", async ({ page, cont
   await page.goto("/pdf-to-images/");
   await expect(page.getByRole("heading", { level: 1, name: "PDF to images" })).toBeVisible();
   await context.setOffline(false);
+});
+
+test("live OCR: engine and English model load from the site, text is recognised", async ({ page }) => {
+  test.setTimeout(120_000);
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont((await import("pdf-lib")).StandardFonts.TimesRoman);
+  doc.addPage([595, 842]).drawText("Privacy first utilities", { x: 60, y: 700, size: 40, font });
+  await page.goto("/ocr/");
+  await page.locator('input[type="file"]').setInputFiles([{ name: "s.pdf", mimeType: "application/pdf", buffer: Buffer.from(await doc.save()) }]);
+  await page.getByRole("radio", { name: "Text file" }).click();
+  await page.getByLabel("Skip pages that already have text").uncheck();
+  await page.getByRole("button", { name: "Recognize text" }).click();
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download" }).click({ timeout: 100_000 })]);
+  expect((await readFile((await dl.path())!, "utf8")).toLowerCase()).toContain("privacy first");
 });
