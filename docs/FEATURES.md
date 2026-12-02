@@ -38,8 +38,16 @@
 - [x] Bug fix: "Use in another tool" now hands files to Organize/Edit/Fill
 - [x] Polish pass: no console errors on any page (audited in light and dark), leave-page warning during jobs, 404/error pages
 
+## Done (Phase 6, 02 Dec 2026)
+- [x] Spike A5 decided: Mediabunny + WebCodecs (hardware-accelerated; no ffmpeg.wasm). 15 s 1080p → 720p MP4 in 2.2 s, 10.5 → 2.9 MB
+- [x] Compress video (Light/Balanced/Strong; 1080p/720p/480p cap, never enlarges)
+- [x] Convert video (MP4, WebM, MOV)
+- [x] Trim video or audio (player, drag handles, typed times, play selection; handles recordings without stored duration)
+- [x] Extract audio (MP3, M4A, WAV, OGG)
+- [x] Convert audio (MP3 via LAME WebAssembly, M4A, WAV, OGG)
+- [x] Change volume (normalize to −1 dBFS or ±20 dB) for audio and video sound
+
 ## In progress
-- [ ] Spike A5: video (WebCodecs vs ffmpeg.wasm)
 
 ## Planned
-- Phase 6: Audio & video · Phase 7: smart image tools · Phase 8: public release
+- Phase 7: smart image tools · Phase 8: public release

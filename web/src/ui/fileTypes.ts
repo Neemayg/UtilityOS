@@ -5,11 +5,13 @@ const EXT_TYPES: Record<string, string> = {
   png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif",
   avif: "image/avif", heic: "image/heic", heif: "image/heif", bmp: "image/bmp", tif: "image/tiff", tiff: "image/tiff",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm", mkv: "video/x-matroska", avi: "video/x-msvideo",
+  mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", wav: "audio/wav", ogg: "audio/ogg", oga: "audio/ogg", opus: "audio/ogg", flac: "audio/flac",
 };
 
 /** MIME type of a file, falling back to its extension when the browser reports none. */
 export function typeOf(file: { name: string; type: string }): string {
-  if (file.type) return file.type;
+  if (file.type && file.type !== "application/octet-stream") return file.type;
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
   return EXT_TYPES[ext] ?? "";
 }
@@ -17,6 +19,8 @@ export function typeOf(file: { name: string; type: string }): string {
 const LABELS: Record<string, string> = {
   "application/pdf": "PDF",
   "image/*": "image",
+  "video/*": "video",
+  "audio/*": "audio",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "Word",
 };
 
