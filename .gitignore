@@ -12,3 +12,8 @@ test-results/
 fixtures-private/
 .vercel/
 web/public/engines/
+web/tests/debug/
+extension/test-results/
+spikes/
+docs/screenshots/edit-pdf.png
+scripts/runner.sh
