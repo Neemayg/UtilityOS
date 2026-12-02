@@ -152,4 +152,18 @@ export function sameContainer(file: File): Container {
   return map[ext] ?? (file.type.startsWith("audio/") ? "m4a" : "mp4");
 }
 
+/** Duration (s), display size and whether there is sound — for size-targeted compression. */
+export async function probe(file: File): Promise<{ duration: number; width: number; height: number; hasAudio: boolean }> {
+  const input = openInput(file);
+  try {
+    const [v, a] = await Promise.all([input.getPrimaryVideoTrack(), input.getPrimaryAudioTrack()]);
+    const duration = await input.computeDuration();
+    return { duration, width: v ? await v.getDisplayWidth() : 0, height: v ? await v.getDisplayHeight() : 0, hasAudio: !!a };
+  } catch {
+    throw new ToolError(`“${file.name}” couldn't be opened. The format may not be supported, or the file is damaged.`, file.name);
+  } finally {
+    input.dispose();
+  }
+}
+
 export const fmtTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;

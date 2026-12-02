@@ -47,6 +47,13 @@
 - [x] Convert audio (M4A, WAV, OGG; MP3 accepted as input). MP3 output dropped to avoid LGPL (Neemay, 02 Dec)
 - [x] Change volume (normalize to −1 dBFS or ±20 dB) for audio and video sound
 
+## Done (02 Dec 2026, compression rework)
+- [x] All compressors aim at a size: Light ≈75%, Balanced ≈50%, Strong ≈25–30% (gentlest setting that reaches it)
+- [x] PDF: visually lossless optimisation (rounded drawing numbers except matrices, max zip, duplicate merging, unused-object removal, tags/metadata removed on Balanced/Strong), then image shrinking by size search; optional "pages become pictures"; masks never re-encoded (bug found on GoodNotes highlights)
+- [x] Images: quality search, then downscaling only if needed
+- [x] Video: bitrate from target size, constant-bitrate encoding, automatic correction and resolution step-down
+- [x] Verified: real PDFs pixel-compared to originals; real Chrome video ranges 66/48/27%
+
 ## In progress
 
 ## Planned

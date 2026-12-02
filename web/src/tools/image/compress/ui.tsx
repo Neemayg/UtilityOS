@@ -2,13 +2,14 @@
 import type { ToolUI } from "@/core/registry/types";
 import { Field, Segmented } from "@/ui/form";
 import { DEFAULTS, type CompressOptions, type Level, type OutFormat } from "./plan";
+import { LEVEL_OPTIONS, levelHint } from "@/core/compress/targets";
 
 function Options({ value, onChange }: { value: CompressOptions; onChange(o: CompressOptions): void }) {
   return (
     <div className="form">
-      <Field label="Compression" hint="Strong gives the smallest files; Low keeps the most detail.">
+      <Field label="Compression" hint={levelHint(value.level)}>
         <Segmented<Level> label="Compression" value={value.level} onChange={(level) => onChange({ ...value, level })}
-          options={[{ value: "low", label: "Low" }, { value: "balanced", label: "Balanced" }, { value: "strong", label: "Strong" }]} />
+          options={LEVEL_OPTIONS} />
       </Field>
       <Field label="Maximum size" hint="Shrinks large photos; smaller images are never enlarged.">
         <select className="select" aria-label="Maximum size" value={value.maxDimension} onChange={(e) => onChange({ ...value, maxDimension: Number(e.target.value) })}>
