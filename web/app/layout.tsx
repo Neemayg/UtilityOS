@@ -8,6 +8,7 @@ import { AppHeader } from "@/ui/AppHeader";
 import { SearchOverlay } from "@/ui/SearchOverlay";
 import { RegisterSW } from "@/ui/RegisterSW";
 import { GlobalDrop } from "@/ui/GlobalDrop";
+import { THEME_BOOT } from "@/ui/themeBoot";
 
 export const metadata: Metadata = {
   title: { default: "UtilityOS", template: "%s · UtilityOS" },
@@ -17,11 +18,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         {/* Unlisted until public release (design §8.4). */}
         <meta name="robots" content="noindex" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
       <body>
         <AppHeader />

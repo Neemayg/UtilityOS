@@ -2,18 +2,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { OPEN_SEARCH_EVENT } from "./SearchOverlay";
-import { applyTheme, THEME_KEY } from "./theme";
 import { Icon } from "./icons";
 import { LogoMark } from "./Logo";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 export function AppHeader() {
   const [mac, setMac] = useState(true);
   useEffect(() => {
     setMac(/Mac|iPhone|iPad/.test(navigator.platform));
-    try {
-      const t = localStorage.getItem(THEME_KEY);
-      if (t === "light" || t === "dark") applyTheme(t);
-    } catch { /* ignore */ }
   }, []);
   return (
     <header className="app-header">
@@ -25,6 +21,7 @@ export function AppHeader() {
           </button>
           <Link href="/workflows/" className="nav-link nav-text" aria-label="Workflows"><Icon name="workflow" size={16} /><span>Workflows</span></Link>
           <Link href="/history/" className="nav-link nav-text" aria-label="History"><Icon name="history" size={16} /><span>History</span></Link>
+          <ThemeSwitch />
           <Link href="/settings/" className="nav-link" aria-label="Settings"><Icon name="settings" size={18} /></Link>
         </nav>
       </div>

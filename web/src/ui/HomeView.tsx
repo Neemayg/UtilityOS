@@ -25,7 +25,7 @@ function Chips({ title, tools }: { title: string; tools: ToolManifest[] }) {
 
 function Group({ id, title, tools, children }: { id: string; title: string; tools?: ToolManifest[]; children?: React.ReactNode }) {
   return (
-    <section className="panel" id={id} aria-labelledby={`${id}-title`}>
+    <section className={`panel cat-${id}`} id={id} aria-labelledby={`${id}-title`}>
       <div className="panel-head">
         <span className={`group-dot cat-${id}`} aria-hidden="true" />
         <h2 className="panel-title" id={`${id}-title`}>{title}</h2>
@@ -76,7 +76,7 @@ export function HomeView() {
         </div>
         {!query.trim() && <nav className="cat-bar" aria-label="Jump to a category">
           {[...CATEGORIES, { id: "workflow", label: "Workflows" }].map((c) => (
-            <a key={c.id} href={`#${c.id}`} className="cat-chip"><span className={`group-dot cat-${c.id}`} aria-hidden="true" />{c.label}</a>
+            <a key={c.id} href={`#${c.id}`} className={`cat-chip cat-${c.id}`}><span className="group-dot" aria-hidden="true" />{c.label}</a>
           ))}
         </nav>}
         {query.trim() && (
@@ -95,7 +95,7 @@ export function HomeView() {
       <Chips title="Recent" tools={recents} />
       <div className="groups">
         {CATEGORIES.map((c) => <Group key={c.id} id={c.id} title={c.label} tools={tools.filter((t) => t.category === c.id)} />)}
-        <section className="panel" id="workflow" aria-labelledby="workflow-title">
+        <section className="panel cat-workflow" id="workflow" aria-labelledby="workflow-title">
           <div className="panel-head">
             <span className="group-dot cat-workflow" aria-hidden="true" />
             <h2 className="panel-title" id="workflow-title">Workflows</h2>
