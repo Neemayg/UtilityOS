@@ -1,34 +1,43 @@
-/* UtilityOS design tokens — Apple-style, light/dark. Single source of truth. */
+/*
+ * UtilityOS design tokens — "paper & ink". Cool paper greys, slate (not black) at night,
+ * one ultramarine accent, and calm category colours that help you scan without shouting.
+ * Single source of truth for every colour in the app.
+ */
 :root {
-  --bg: #f5f5f7; --surface: #ffffff; --surface-2: #f0f0f3;
-  --text: #1d1d1f; --text-2: #6e6e73; --border: rgba(0,0,0,0.08);
-  --accent: #007aff; --accent-contrast: #ffffff; --danger: #ff3b30; --success: #34c759;
-  --cat-pdf: #ff3b30; --cat-image: #34c759; --cat-convert: #007aff; --cat-media: #af52de; --cat-workflow: #ff9500;
+  --bg: #f5f7fa; --surface: #ffffff; --surface-2: #eef1f5; --surface-3: #e4e8ee;
+  --text: #171a21; --text-2: #5c6472; --text-3: #8a91a0; --border: #e2e6ec; --border-strong: #cfd5de;
+  --accent: #3d5afe; --accent-hover: #2f49e0; --accent-soft: #e9edff; --accent-contrast: #ffffff;
+  --danger: #d93a3f; --success: #1f9d63; --warning: #c77712;
+  --cat-pdf: #e5484d; --cat-image: #22a06b; --cat-convert: #3d5afe; --cat-media: #8e4ec6; --cat-workflow: #e0821e;
   --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
-  --text-xs: 13px; --text-sm: 15px; --text-md: 17px; --text-lg: 22px; --text-xl: 28px; --text-2xl: 34px;
-  --shadow-1: 0 1px 2px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04);
-  --shadow-2: 0 8px 32px rgba(0,0,0,0.12);
-  --material: rgba(255,255,255,0.72);
+  --text-xs: 13px; --text-sm: 15px; --text-md: 17px; --text-lg: 21px; --text-xl: 28px; --text-2xl: 36px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --shadow-1: 0 1px 2px rgba(23, 26, 33, 0.05);
+  --shadow-2: 0 10px 30px rgba(23, 26, 33, 0.12), 0 2px 6px rgba(23, 26, 33, 0.06);
+  --material: rgba(245, 247, 250, 0.82);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e;
-  --text: #f5f5f7; --text-2: #98989d; --border: rgba(255,255,255,0.1);
-  --accent: #0a84ff; --danger: #ff453a; --success: #30d158;
-  --cat-pdf: #ff453a; --cat-image: #30d158; --cat-convert: #0a84ff; --cat-media: #bf5af2; --cat-workflow: #ff9f0a;
-  --shadow-1: none; --shadow-2: 0 8px 32px rgba(0,0,0,0.5);
-  --material: rgba(28,28,30,0.72);
+  --bg: #13161c; --surface: #1b1f27; --surface-2: #232833; --surface-3: #2c3240;
+  --text: #e9ecf1; --text-2: #a1a9b8; --text-3: #737b8b; --border: #2a303b; --border-strong: #3a4250;
+  --accent: #8b9cff; --accent-hover: #a3b0ff; --accent-soft: #262d4a; --accent-contrast: #10131a;
+  --danger: #ff6b6f; --success: #4cc38a; --warning: #f0a44b;
+  --cat-pdf: #f2555a; --cat-image: #2fb67b; --cat-convert: #5b74ff; --cat-media: #a46bd6; --cat-workflow: #e8913a;
+  --shadow-1: none; --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --material: rgba(19, 22, 28, 0.82);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e;
-    --text: #f5f5f7; --text-2: #98989d; --border: rgba(255,255,255,0.1);
-    --accent: #0a84ff; --danger: #ff453a; --success: #30d158;
-    --cat-pdf: #ff453a; --cat-image: #30d158; --cat-convert: #0a84ff; --cat-media: #bf5af2; --cat-workflow: #ff9f0a;
-    --shadow-1: none; --shadow-2: 0 8px 32px rgba(0,0,0,0.5);
-    --material: rgba(28,28,30,0.72);
+    --bg: #13161c; --surface: #1b1f27; --surface-2: #232833; --surface-3: #2c3240;
+    --text: #e9ecf1; --text-2: #a1a9b8; --text-3: #737b8b; --border: #2a303b; --border-strong: #3a4250;
+    --accent: #8b9cff; --accent-hover: #a3b0ff; --accent-soft: #262d4a; --accent-contrast: #10131a;
+    --danger: #ff6b6f; --success: #4cc38a; --warning: #f0a44b;
+    --cat-pdf: #f2555a; --cat-image: #2fb67b; --cat-convert: #5b74ff; --cat-media: #a46bd6; --cat-workflow: #e8913a;
+    --shadow-1: none; --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.45);
+    --material: rgba(19, 22, 28, 0.82);
     color-scheme: dark;
   }
 }

@@ -1,7 +1,7 @@
 import type { ToolManifest } from "@/core/registry/types";
 export const compressPdf: ToolManifest = {
   id: "pdf.compress", slug: "compress-pdf", name: "Compress PDF",
-  description: "Make PDFs smaller by shrinking the images inside, keeping text sharp.",
+  description: "Make PDFs smaller: about 25%, 50% or 75% smaller, keeping text sharp.",
   category: "pdf", icon: "minimize",
   keywords: ["shrink", "reduce size", "smaller", "optimize", "optimise", "email", "upload limit", "compress"],
   accepts: ["application/pdf"], multiple: true, minFiles: 1, workflowStep: true, produces: "application/pdf",

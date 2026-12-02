@@ -10,11 +10,12 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f5f5f7",
-    theme_color: "#0A84FF",
+    background_color: "#f5f7fa",
+    theme_color: "#3D5AFE",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
     ],
     // Chrome File Handling: appear in Finder's "Open With" for these types once installed.

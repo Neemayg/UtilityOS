@@ -62,7 +62,7 @@ test("an already-small image is kept, with a note", async ({ page }) => {
   await page.getByRole("radio", { name: "Light" }).click();
   await page.getByRole("button", { name: "Compress image" }).click();
   // Tiny images either stay as they are or shrink a little — never grow, never error.
-  await expect(page.getByText(/Already optimised — kept the original\.|% smaller/)).toBeVisible();
+  await expect(page.getByText(/Already optimised — kept the original\.|→ .*% smaller/)).toBeVisible();
 });
 
 test("five images download as one ZIP", async ({ page }) => {
