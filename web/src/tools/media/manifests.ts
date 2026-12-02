@@ -29,7 +29,7 @@ export const trimMedia: ToolManifest = {
 };
 export const extractAudio: ToolManifest = {
   id: "video.extract-audio", slug: "extract-audio", name: "Extract audio",
-  description: "Save the sound from a video as MP3, M4A or WAV.",
+  description: "Save the sound from a video as M4A, WAV or OGG.",
   category: "media", icon: "music", keywords: ["video to mp3", "mp4 to mp3", "rip audio", "get sound from video", "lecture audio"],
   accepts: VIDEO, multiple: true, minFiles: 1, workflowStep: true,
   actionLabel: (n) => (n > 1 ? `Extract audio from ${n} videos` : "Extract audio"),
@@ -37,7 +37,7 @@ export const extractAudio: ToolManifest = {
 };
 export const convertAudio: ToolManifest = {
   id: "audio.convert", slug: "convert-audio", name: "Convert audio",
-  description: "Change audio to MP3, M4A, WAV or OGG.",
+  description: "Change audio to M4A, WAV or OGG — including from MP3.",
   category: "media", icon: "audio", keywords: ["wav to mp3", "m4a to mp3", "audio converter", "flac", "opus", "voice note"],
   accepts: [...AUDIO, ...VIDEO], multiple: true, minFiles: 1, workflowStep: true,
   actionLabel: (n) => (n > 1 ? `Convert ${n} files` : "Convert audio"),

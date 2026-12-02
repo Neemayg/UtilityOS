@@ -65,10 +65,10 @@ test("convert video to WebM and MOV", async ({ page }) => {
   expect((await probe(page, webm.bytes, "video/webm")).width).toBe(320);
 });
 
-test("extract audio as MP3, M4A and WAV", async ({ page }) => {
+test("extract audio as M4A, WAV and OGG", async ({ page }) => {
   await page.goto("/");
   const src = await makeWebm(page);
-  for (const [label, ext, mime] of [["MP3", "mp3", "audio/mpeg"], ["WAV", "wav", "audio/wav"], ["M4A", "m4a", "audio/mp4"]] as const) {
+  for (const [label, ext, mime] of [["M4A", "m4a", "audio/mp4"], ["WAV", "wav", "audio/wav"], ["OGG", "ogg", "audio/ogg"]] as const) {
     const out = await run(page, "extract-audio", src, "lecture.webm", async () => { await page.getByRole("radio", { name: label }).click(); });
     expect(out.name).toBe(`lecture (audio).${ext}`);
     expect((await probe(page, out.bytes, mime)).duration).toBeGreaterThan(2);
@@ -103,4 +103,11 @@ test("an image is refused by video tools with a clear reason", async ({ page }) 
   await page.goto("/compress-video/");
   await page.locator('input[type="file"]').setInputFiles([{ name: "photo.png", mimeType: "image/png", buffer: Buffer.from([137, 80, 78, 71]) }]);
   await expect(page.locator("main").getByRole("alert")).toContainText("Only video files are supported");
+});
+
+test("MP3 is not offered as an output", async ({ page }) => {
+  await page.goto("/convert-audio/");
+  await page.locator('input[type="file"]').setInputFiles([{ name: "a.webm", mimeType: "video/webm", buffer: Buffer.from([0x1a, 0x45, 0xdf, 0xa3]) }]);
+  await expect(page.getByRole("radio", { name: "M4A" })).toBeVisible();
+  await expect(page.getByRole("radio", { name: "MP3" })).toHaveCount(0);
 });

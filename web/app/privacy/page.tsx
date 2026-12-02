@@ -17,7 +17,7 @@ export default function Page() {
       <h2>Check it yourself</h2>
       <p>Open a tool, turn off Wi-Fi, and process a file. It still works, because nothing needs the internet.</p>
       <h2>Built with open-source software</h2>
-      <p>Thanks to the projects that make this possible, all running on your device: pdf.js (Mozilla), pdf-lib, qpdf, Tesseract and tesseract.js, Mediabunny, the <a href="https://lame.sourceforge.io/">LAME MP3 encoder</a> (LGPL), docx, docx-preview, fflate, UPNG and Dexie.</p>
+      <p>Thanks to the projects that make this possible, all running on your device: pdf.js (Mozilla), pdf-lib, qpdf, Tesseract and tesseract.js, Mediabunny, docx, docx-preview, fflate, UPNG and Dexie.</p>
     </main>
   );
 }

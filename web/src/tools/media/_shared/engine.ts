@@ -5,28 +5,28 @@
  */
 import {
   Input, Output, Conversion, BlobSource, BufferTarget, ALL_FORMATS, AudioSample, AudioSampleSink,
-  Mp4OutputFormat, WebMOutputFormat, MovOutputFormat, Mp3OutputFormat, WavOutputFormat, OggOutputFormat,
-  getFirstEncodableAudioCodec, getFirstEncodableVideoCodec, canEncodeAudio,
+  Mp4OutputFormat, WebMOutputFormat, MovOutputFormat, WavOutputFormat, OggOutputFormat,
+  getFirstEncodableAudioCodec, getFirstEncodableVideoCodec,
   QUALITY_LOW, QUALITY_MEDIUM, QUALITY_HIGH, type Quality, type OutputFormat, type VideoCodec, type AudioCodec,
   type ConversionVideoOptions, type ConversionAudioOptions,
 } from "mediabunny";
 import { ToolError, type JobContext } from "@/core/registry/types";
 
-export type Container = "mp4" | "webm" | "mov" | "mp3" | "m4a" | "wav" | "ogg";
+/** Output containers. No MP3: browsers can't encode it and the only encoder (LAME) is LGPL — Neemay chose to avoid it. */
+export type Container = "mp4" | "webm" | "mov" | "m4a" | "wav" | "ogg";
 export type Level = "low" | "medium" | "high";
 export const QUALITY: Record<Level, Quality> = { low: QUALITY_LOW, medium: QUALITY_MEDIUM, high: QUALITY_HIGH };
 
 export const MIME: Record<Container, string> = {
-  mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav", ogg: "audio/ogg",
+  mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", m4a: "audio/mp4", wav: "audio/wav", ogg: "audio/ogg",
 };
-export const AUDIO_ONLY: Container[] = ["mp3", "m4a", "wav", "ogg"];
+export const AUDIO_ONLY: Container[] = ["m4a", "wav", "ogg"];
 
 function makeFormat(c: Container): OutputFormat {
   switch (c) {
     case "mp4": case "m4a": return new Mp4OutputFormat({ fastStart: "in-memory" });
     case "mov": return new MovOutputFormat({ fastStart: "in-memory" });
     case "webm": return new WebMOutputFormat();
-    case "mp3": return new Mp3OutputFormat();
     case "wav": return new WavOutputFormat();
     case "ogg": return new OggOutputFormat();
   }
@@ -35,19 +35,8 @@ function makeFormat(c: Container): OutputFormat {
 /** Preferred codecs per container, best-compatibility first; the first one this browser can encode wins. */
 const VIDEO_PREF: Partial<Record<Container, VideoCodec[]>> = { mp4: ["avc", "hevc", "vp9", "av1"], mov: ["avc", "hevc"], webm: ["vp9", "vp8", "av1"] };
 const AUDIO_PREF: Record<Container, AudioCodec[]> = {
-  mp4: ["aac", "opus"], mov: ["aac"], webm: ["opus", "vorbis"], m4a: ["aac"], mp3: ["mp3"], wav: ["pcm-s16"], ogg: ["opus", "vorbis"],
+  mp4: ["aac", "opus"], mov: ["aac"], webm: ["opus", "vorbis"], m4a: ["aac"], wav: ["pcm-s16"], ogg: ["opus", "vorbis"],
 };
-
-let mp3Ready: Promise<void> | null = null;
-/** Browsers can't encode MP3, so the LAME (WebAssembly) encoder is registered on first use. */
-async function ensureMp3() {
-  mp3Ready ??= (async () => {
-    if (await canEncodeAudio("mp3")) return;
-    const { registerMp3Encoder } = await import("@mediabunny/mp3-encoder");
-    registerMp3Encoder();
-  })();
-  return mp3Ready;
-}
 
 export function openInput(file: File) {
   return new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -73,7 +62,6 @@ export async function convertMedia(file: File, spec: ConvertSpec, ctx: JobContex
     const audioOnly = AUDIO_ONLY.includes(spec.container);
     if (audioOnly && !aTrack) throw new ToolError(`“${file.name}” has no sound.`, file.name);
 
-    if (spec.container === "mp3") await ensureMp3();
     const width = vTrack ? await vTrack.getDisplayWidth() : undefined;
     const height = vTrack ? await vTrack.getDisplayHeight() : undefined;
     const vCodec = !audioOnly && vTrack && spec.video !== "discard" ? await getFirstEncodableVideoCodec(VIDEO_PREF[spec.container] ?? [], { width, height }) : null;
@@ -160,7 +148,7 @@ export function gainProcessor(gain: number) {
 /** The container to keep when a tool doesn't change the format (trim, volume). */
 export function sameContainer(file: File): Container {
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  const map: Record<string, Container> = { mp4: "mp4", m4v: "mp4", mov: "mov", webm: "webm", mkv: "webm", mp3: "mp3", m4a: "m4a", aac: "m4a", wav: "wav", ogg: "ogg", opus: "ogg", oga: "ogg", flac: "wav" };
+  const map: Record<string, Container> = { mp4: "mp4", m4v: "mp4", mov: "mov", webm: "webm", mkv: "webm", mp3: "m4a", m4a: "m4a", aac: "m4a", wav: "wav", ogg: "ogg", opus: "ogg", oga: "ogg", flac: "wav" };
   return map[ext] ?? (file.type.startsWith("audio/") ? "m4a" : "mp4");
 }
 

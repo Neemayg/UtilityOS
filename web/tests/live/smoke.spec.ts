@@ -69,7 +69,7 @@ test("live OCR: engine and English model load from the site, text is recognised"
   expect((await readFile((await dl.path())!, "utf8")).toLowerCase()).toContain("privacy first");
 });
 
-test("live: extract MP3 from a browser-recorded video (MP3 encoder loads from the site)", async ({ page }) => {
+test("live: extract M4A audio from a browser-recorded video", async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto("/");
   const b64 = await page.evaluate(async () => {
@@ -84,7 +84,7 @@ test("live: extract MP3 from a browser-recorded video (MP3 encoder loads from th
   await page.locator('input[type="file"]').setInputFiles([{ name: "v.webm", mimeType: "video/webm", buffer: Buffer.from(b64, "base64") }]);
   await page.locator("main .action-bar button.btn-primary").click();
   const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download" }).click({ timeout: 60_000 })]);
-  expect(dl.suggestedFilename()).toBe("v (audio).mp3");
+  expect(dl.suggestedFilename()).toBe("v (audio).m4a");
   const bytes = await readFile((await dl.path())!);
   expect(bytes.length).toBeGreaterThan(5000);
 });

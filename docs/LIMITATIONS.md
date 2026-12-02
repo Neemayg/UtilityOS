@@ -20,4 +20,4 @@
 - **White-out covers, it doesn't delete.** The original text underneath is still in the file; don't rely on it to remove secrets.
 - **Fill form** shows field names, not the page itself; XFA-only forms (some government forms) aren't supported.
 - **Audio & video** are re-encoded (not losslessly cut), so Trim may be a fraction of a second off at the edges and very long files take a while. MP4/MOV/M4A need a browser that can encode H.264/AAC (Chrome on Mac can). AVI and some old formats can't be read. Merging audio files isn't available yet.
-- **MP3 encoding** uses LAME (LGPL), compiled to WebAssembly and credited on the Privacy page.
+- **No MP3 output.** Browsers can't create MP3, and the only free encoder (LAME) is LGPL, so it was left out. MP3 files can be opened; results are saved as M4A (plays everywhere), WAV or OGG.

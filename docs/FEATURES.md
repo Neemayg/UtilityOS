@@ -43,8 +43,8 @@
 - [x] Compress video (Light/Balanced/Strong; 1080p/720p/480p cap, never enlarges)
 - [x] Convert video (MP4, WebM, MOV)
 - [x] Trim video or audio (player, drag handles, typed times, play selection; handles recordings without stored duration)
-- [x] Extract audio (MP3, M4A, WAV, OGG)
-- [x] Convert audio (MP3 via LAME WebAssembly, M4A, WAV, OGG)
+- [x] Extract audio (M4A, WAV, OGG)
+- [x] Convert audio (M4A, WAV, OGG; MP3 accepted as input). MP3 output dropped to avoid LGPL (Neemay, 02 Dec)
 - [x] Change volume (normalize to −1 dBFS or ±20 dB) for audio and video sound
 
 ## In progress
